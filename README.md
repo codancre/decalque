@@ -1,31 +1,38 @@
-<img src="docs/logo.png" width="112" alt="Décalque logo">
+<div align="center">
 
-# Décalque
+<a href="https://github.com/codancre"><img src="docs/logo.png" width="112" height="112" alt="Décalque"></a>
 
-*Décalque: French for a traced copy.*
+<h1>Décalque</h1>
 
-Turn a scan, a photo or a PDF into an editable Word document that still looks like the original. Everything runs on your Mac.
+<p><strong>Français</strong> · <a href="README_EN.md">English</a></p>
 
-*[Lire en français](README.fr.md)*
+<p><strong>Transforme un scan, une photo ou un PDF en document Word modifiable qui garde l'apparence de l'original.</strong><br>Tout se passe sur ton Mac : ni compte, ni envoi.</p>
 
-![A tilted scan on the left, the Word document made from it on the right](docs/before-after.png)
+<p>
+<a href="LICENSE"><img src="https://img.shields.io/github/license/codancre/decalque?style=flat-square&labelColor=0b2136&color=ffb454" alt="Licence"></a>
+<img src="https://img.shields.io/badge/macOS-15%2B%20%C2%B7%20Apple%20silicon-ffb454?style=flat-square&labelColor=0b2136" alt="macOS 15+, Apple silicon">
+</p>
 
-## What it does
+<p><a href="#installation">Installation</a> · <a href="#à-savoir">À savoir</a> · <a href="#origine-et-nouveautés">Origine</a> · <a href="#qui-la-fait">Qui la fait</a></p>
 
-- **Word, like the original**: text, tables and pictures stay in place, and tables become real Word tables.
-- **Exact text when the PDF already has it**: those pages are copied, not guessed. No recognition errors, and about 2 seconds instead of 17.
-- **Searchable PDF**: same look, but you can search and copy the text. Pages that already have text are kept untouched.
-- **Markdown and plain text**, for notes and websites.
-- **PDF tools**: merge, extract pages, compress, rotate.
-- **Private**: no account, no upload. The test suite passes with the network blocked.
+</div>
 
-Your originals are never modified or overwritten.
+![À gauche un scan penché, à droite le Word obtenu](docs/before-after.png)
 
-![The app: read and convert, and PDF tools](docs/app.png)
+## Ce que fait l'app
 
-## Install
+- **Word, comme l'original** : textes, tableaux et images restent en place, et les tableaux deviennent de vrais tableaux Word.
+- **Texte exact quand le PDF le contient déjà** : ces pages sont copiées, pas devinées. Aucune faute de lecture, et environ 2 secondes au lieu de 17.
+- **PDF cherchable** : même aspect, mais on peut chercher et copier le texte. Les pages qui ont déjà du texte restent intactes.
+- **Markdown et texte brut**, pour les notes et les sites.
+- **Outils PDF** : fusionner, extraire des pages, alléger, pivoter.
+- **Privé** : ni compte, ni envoi. Les essais passent avec le réseau coupé.
 
-You need an Apple silicon Mac, macOS 15 or later, [Homebrew](https://brew.sh), Apple's command line tools (`xcode-select --install`) and about 6 GB of free space.
+Tes originaux ne sont jamais modifiés ni écrasés.
+
+## Installation
+
+Il faut un Mac Apple silicon, macOS 15 ou plus récent, [Homebrew](https://brew.sh), les outils d'Apple (`xcode-select --install`) et environ 6 Go libres.
 
 ```bash
 git clone https://github.com/codancre/decalque.git
@@ -33,51 +40,58 @@ cd decalque
 ./installer.sh
 ```
 
-The script lists what it will install and asks before starting. It does not need root. The reading model (3.9 GB) is downloaded once from Hugging Face at a pinned revision, and its fingerprint is checked.
+Le script affiche ce qu'il va installer et demande avant de commencer, sans droits root. Le modèle de lecture (3,9 Go) est téléchargé une seule fois depuis Hugging Face, dans une version figée dont l'empreinte est vérifiée.
 
-To remove it, run `./desinstaller.sh`: everything goes to the Trash.
+Pour tout retirer : `./desinstaller.sh`, qui met tout à la corbeille.
 
-## Command line
+![L'app : lire et convertir, et les outils PDF](docs/app.png)
+
+## En ligne de commande
 
 ```bash
-decalque scan.pdf                        # Word, like the original
-decalque scan.pdf --format pdf           # searchable PDF (also md, txt)
-decalque book.pdf --pages 1-3,7 --langue en-US
+decalque scan.pdf                        # Word, comme l'original
+decalque scan.pdf --format pdf           # PDF cherchable (aussi md, txt)
+decalque livre.pdf --pages 1-3,7
 ```
 
-## Good to know
+## Origine et nouveautés
 
-- Reading a scan takes 10 to 20 seconds per page on a MacBook Air M4.
-- **Proofread scans**, above all numbers, names and reference codes: `0`/`O` and `1`/`l`/`I` can be mixed up.
-- In "like the original" mode each paragraph sits in its own text box. To rewrite a whole document, choose "plain layout".
-- Password-protected PDFs are refused.
-- The preview of the Word result uses [LibreOffice](https://www.libreoffice.org) if it is installed.
-- The code and its comments are in French. The app is in English and French.
+Ce n'est pas la copie d'une autre app : l'app et son moteur ont été écrits pour ce projet. Il s'appuie sur le travail d'autres personnes, citées dans les crédits. Ce qu'il ajoute au modèle de Baidu :
 
-## Tests
+- la page refaite dans Word : polices, tailles, couleurs, alignement, puces, vrais tableaux, images découpées et remises en place ;
+- le redressement des scans penchés et le nettoyage du papier ;
+- le texte exact repris du PDF quand il existe, qui sert aussi à corriger les mots du modèle ;
+- la mauvaise couche de texte laissée par d'anciens logiciels d'OCR est ignorée ;
+- la création de PDF cherchables, les outils PDF et l'app Mac.
+
+## À savoir
+
+- Lire un scan prend 10 à 20 secondes par page sur un MacBook Air M4.
+- **Relis les scans**, surtout les chiffres, les noms et les références : `0`/`O` et `1`/`l`/`I` peuvent être confondus.
+- En mode « comme l'original », chaque paragraphe est dans sa propre zone de texte. Pour réécrire tout un document, choisis « texte simple ».
+- Les PDF protégés par un mot de passe sont refusés.
+- L'aperçu du Word utilise [LibreOffice](https://www.libreoffice.org) s'il est installé.
+- L'app est en français et en anglais, selon la langue du Mac.
+
+## Essais
 
 ```bash
 DECALQUE_MODELE="$HOME/Library/Application Support/decalque/modele" \
   "$HOME/Library/Application Support/decalque/env/bin/python" tests/essai.py
 ```
 
-The tests make their own documents. They need LibreOffice.
+Les essais fabriquent leurs propres documents. Ils demandent LibreOffice.
 
-## Origin and what is new
+## Crédits
 
-This is not a fork: the app and its engine were written for this project. It stands on other people's work, listed under Credits. What this project adds on top of the Baidu model:
+- Modèle de lecture : [Unlimited-OCR-2](https://huggingface.co/baidu/Unlimited-OCR-2) de Baidu (MIT), [converti pour MLX](https://huggingface.co/mlx-community/Unlimited-OCR-2-8bit) par mlx-community. Il n'est pas dans ce dépôt.
+- [MLX](https://github.com/ml-explore/mlx) et [mlx-vlm](https://github.com/Blaizzy/mlx-vlm) (MIT), [OpenCV](https://github.com/opencv/opencv) (Apache 2.0), [Pillow](https://python-pillow.org) (MIT-CMU), [Poppler](https://poppler.freedesktop.org) et [pandoc](https://pandoc.org) (GPL).
 
-- rebuilding the page in Word: fonts, sizes, colors, alignment, bullets, real tables, pictures cut out and put back in place;
-- straightening tilted scans and cleaning uneven paper;
-- taking the exact text from the PDF when it exists, and correcting the model's words with it;
-- ignoring the poor text layer left in scans by older OCR software;
-- the searchable PDF writer, the PDF tools and the Mac app.
+## Qui la fait
 
-## Credits
+- **[@itswinancher](https://github.com/itswinancher)** : l'idée, les choix, les retours et les essais sur un vrai Mac.
+- **[Claude Code](https://claude.com/claude-code)** (Anthropic) : l'écriture du code, des tests et de cette page. Oui, cette app a été codée avec une IA.
 
-- Reading model: [Unlimited-OCR-2](https://huggingface.co/baidu/Unlimited-OCR-2) by Baidu (MIT), [converted to MLX](https://huggingface.co/mlx-community/Unlimited-OCR-2-8bit) by mlx-community. It is not included in this repository.
-- [MLX](https://github.com/ml-explore/mlx) and [mlx-vlm](https://github.com/Blaizzy/mlx-vlm) (MIT), [OpenCV](https://github.com/opencv/opencv) (Apache 2.0), [Pillow](https://python-pillow.org) (MIT-CMU), [Poppler](https://poppler.freedesktop.org) and [pandoc](https://pandoc.org) (GPL).
+## Licence
 
-Décalque is an independent project, not affiliated with or endorsed by Microsoft. Word is a trademark of Microsoft Corporation.
-
-The code was written by Claude Code (Anthropic), from the ideas, choices and feedback of the person who runs this project. License: [GPL-3.0](LICENSE).
+[GPL-3.0](LICENSE). Décalque est un projet indépendant, sans lien avec Microsoft. Word est une marque de Microsoft Corporation.
