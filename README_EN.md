@@ -96,4 +96,6 @@ This is not a fork: the app and its engine were written for this project. It sta
 
 ## License
 
-[GPL-3.0](LICENSE). Décalque is an independent project, not affiliated with or endorsed by Microsoft. Word is a trademark of Microsoft Corporation.
+Copyright (C) 2026 Codancre ([@itswinancher](https://github.com/itswinancher)). The code in this repository is licensed under [GPL-3.0 or later](LICENSE): you may use, change and share it, as long as you keep the same license and the credits. The projects it relies on keep their own licenses ([CREDITS.md](CREDITS.md)).
+
+Décalque is an independent project, not affiliated with or endorsed by Microsoft. Word is a trademark of Microsoft Corporation.

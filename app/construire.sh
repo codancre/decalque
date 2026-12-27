@@ -1,11 +1,12 @@
 #!/bin/bash
+# Copyright (C) 2026 Codancre (@itswinancher) · SPDX-License-Identifier: GPL-3.0-or-later
 # Reconstruit « Décalque.app ». Usage : construire.sh [chemin de l'app]
 set -euo pipefail
 ICI="$(cd "$(dirname "$0")" && pwd)"; APP="${1:-$HOME/Applications/Décalque.app}"
 T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
 B="$T/Décalque.app/Contents"; mkdir -p "$B/MacOS" "$B/Resources"
 swiftc -O ${OPTIONS:-} -swift-version 5 -parse-as-library -target arm64-apple-macosx15.0 "$ICI"/*.swift -o "$B/MacOS/Decalque"
-cp -R "$ICI/logo.icns" "$ICI/en.lproj" "$ICI/fr.lproj" "$B/Resources/"
+cp -R "$ICI/logo.icns" "$ICI/en.lproj" "$ICI/fr.lproj" "$ICI/../LICENSE" "$ICI/../CREDITS.md" "$B/Resources/"
 cat > "$B/Info.plist" <<'P'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">

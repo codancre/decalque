@@ -94,4 +94,6 @@ Les essais fabriquent leurs propres documents. Ils demandent LibreOffice.
 
 ## Licence
 
-[GPL-3.0](LICENSE). Décalque est un projet indépendant, sans lien avec Microsoft. Word est une marque de Microsoft Corporation.
+Copyright (C) 2026 Codancre ([@itswinancher](https://github.com/itswinancher)). Le code de ce dépôt est sous [GPL-3.0 ou ultérieure](LICENSE) : tu peux l'utiliser, le modifier et le partager, à condition de garder la même licence et les crédits. Les projets cités gardent leur propre licence ([CREDITS.md](CREDITS.md)).
+
+Décalque est un projet indépendant, sans lien avec Microsoft. Word est une marque de Microsoft Corporation.

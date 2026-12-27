@@ -1,4 +1,5 @@
 #!/bin/bash
+# Copyright (C) 2026 Codancre (@itswinancher) · SPDX-License-Identifier: GPL-3.0-or-later
 # Installe Décalque sur ce Mac, sans root. Installs Décalque, without root. Usage: ./installer.sh [--yes]
 # Everything goes into ~/Library/Application Support/decalque, ~/Applications and ~/.local/bin/decalque.
 set -euo pipefail

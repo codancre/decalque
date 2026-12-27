@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Codancre (@itswinancher) · SPDX-License-Identifier: GPL-3.0-or-later
 """Word d'apparence identique : images, traits et tableaux à leur place, texte modifiable au même endroit."""
 import html, re, zipfile
 from pathlib import Path

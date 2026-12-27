@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Codancre (@itswinancher) · SPDX-License-Identifier: GPL-3.0-or-later
 """OCR local : PDF ou image -> Word, PDF cherchable, Markdown ou texte. L'original n'est jamais modifié."""
 import argparse, html, json, os, re, shutil, signal, subprocess, sys, tempfile
 from pathlib import Path

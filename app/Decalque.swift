@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Codancre (@itswinancher) · SPDX-License-Identifier: GPL-3.0-or-later
 import SwiftUI
 import PDFKit
 import UniformTypeIdentifiers

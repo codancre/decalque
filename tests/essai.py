@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Codancre (@itswinancher) · SPDX-License-Identifier: GPL-3.0-or-later
 """Essais de bout en bout sur des documents fabriqués ici. Usage : python tests/essai.py [dossier]"""
 import difflib, json, os, re, subprocess, sys, tempfile, time, zipfile
 from pathlib import Path

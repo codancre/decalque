@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Codancre (@itswinancher) · SPDX-License-Identifier: GPL-3.0-or-later
 """Texte déjà présent dans un PDF : lu tel quel, sans reconnaissance, donc sans faute."""
 import difflib, re, subprocess
 import xml.etree.ElementTree as ET

@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Codancre (@itswinancher) · SPDX-License-Identifier: GPL-3.0-or-later
 """PDF cherchable : l'image de la page, avec le texte lu posé dessus de façon invisible."""
 import html, re
 import cv2

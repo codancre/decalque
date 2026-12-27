@@ -1,4 +1,5 @@
 #!/bin/bash
+# Copyright (C) 2026 Codancre (@itswinancher) · SPDX-License-Identifier: GPL-3.0-or-later
 # Met Décalque à la corbeille, sans toucher aux documents. Moves Décalque to the Trash.
 set -euo pipefail
 C="$HOME/.Trash/Décalque $(date +%Y-%m-%d-%H%M%S)"; mkdir -p "$C"
